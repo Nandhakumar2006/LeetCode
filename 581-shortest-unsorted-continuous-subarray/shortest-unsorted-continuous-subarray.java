@@ -1,37 +1,21 @@
 class Solution {
     public int findUnsortedSubarray(int[] nums) {
-        if(nums.length==1) return 0 ;
-        int[] temp2 = nums.clone();
-        Arrays.sort(temp2);
-       
-       int left = 0 ;
-       int right = nums.length -1 ;
-       int countleft = 0 ;
-       int countright = 0 ;
-
-       while(left<nums.length){
-        if(nums[left]==temp2[left]){
-            countleft++;
+        int[] copy = nums.clone();
+        Arrays.sort(copy);
+        if(Arrays.equals(nums,copy)){
+            return 0;
+        }
+        int left = 0 ;
+        int right = nums.length - 1;
+        while(left < nums.length){
+            if(nums[left]!=copy[left]) break;
             left++;
         }
-        else{
-            break;
-        }
-        if(left==nums.length-1){
-            return 0 ;
-        }
-       }
-
         while(right>=0){
-        if(nums[right]==temp2[right]){
-            countright++;
-           right--;
+            if(nums[right]!=copy[right]) break;
+            right--;
         }
-        else{
-            break;
-        }
-       }
-    int ans =  nums.length - (countright + countleft) ;
-    return ans;
-}
+
+        return right-left+1;
+    }
 }
