@@ -8,45 +8,22 @@
  *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
  * }
  */
-
 class Solution {
     public boolean isPalindrome(ListNode head) {
-        ListNode fast = head ;
-        ListNode slow = head ;
-
-        while(fast.next != null && fast.next.next != null){
-            fast = fast.next.next ;
-            slow = slow.next ;
-        }
-
-        if(fast.next != null){
-            slow = slow.next ;
-        }
-
-        ListNode next = null;
-        while(slow!=null){
-            ListNode newnode = new ListNode(slow.val,next);
-            next = newnode ;
-            slow = slow.next ;
-
-        }
-
-        
-        ListNode temp1 = next ;
-        while(temp1!=null){
-            System.out.println(temp1.val);
-            temp1 = temp1.next;
-        }
-
         ListNode temp = head ;
+        Stack<Integer> s = new Stack<>();
 
-        while( next!=null){
-            if(next.val != temp.val ){
+        while(temp!=null){
+            s.push(temp.val);
+            temp = temp.next;
+        }
+
+        ListNode res = head ;
+        while(!s.isEmpty()){
+            if(s.pop() != res.val){
                 return false;
             }
-
-            temp = temp.next;
-            next = next.next;
+            res = res.next ;
         }
 
         return true;
